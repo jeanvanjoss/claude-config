@@ -1,0 +1,144 @@
+{
+  "model": "opus",
+  "hooks": {
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "rm -f \"$HOME/.claude/.progresso.json\" \"$HOME/.claude/.trabalhando\" \"$HOME/.claude/.esperando\"; touch \"$HOME/.claude/.terminou\""
+          }
+        ]
+      }
+    ],
+    "Notification": [
+      {
+        "matcher": "permission_prompt|idle_prompt|elicitation_dialog|agent_needs_input",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "touch \"$HOME/.claude/.esperando\""
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "touch \"$HOME/.claude/.trabalhando\"; rm -f \"$HOME/.claude/.esperando\""
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "rm -f \"$HOME/.claude/.esperando\""
+          }
+        ]
+      },
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "touch \"$HOME/.claude/.push\"",
+            "if": "Bash(git push*)"
+          }
+        ]
+      },
+      {
+        "matcher": "PowerShell",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "touch \"$HOME/.claude/.push\"",
+            "if": "PowerShell(git push*)"
+          }
+        ]
+      }
+    ],
+    "PostToolUseFailure": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "touch \"$HOME/.claude/.erro\""
+          }
+        ]
+      }
+    ],
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "d=$(date +%F); f=\"$HOME/.claude/.bomdia\"; [ \"$(cat \"$f\" 2>/dev/null)\" = \"$d\" ] || { echo \"$d\" > \"$f\"; touch \"$HOME/.claude/.bomdia-agora\"; }"
+          }
+        ]
+      }
+    ]
+  },
+  "statusLine": {
+    "type": "command",
+    "command": "node \"{{HOME}}/.claude/statusline.js\"",
+    "refreshInterval": 1
+  },
+  "enabledPlugins": {
+    "superpowers@claude-plugins-official": true,
+    "context7@context7-marketplace": true
+  },
+  "extraKnownMarketplaces": {
+    "context7-marketplace": {
+      "source": {
+        "source": "github",
+        "repo": "upstash/context7"
+      }
+    }
+  },
+  "outputStyle": "Foco TDAH",
+  "spinnerVerbs": {
+    "mode": "replace",
+    "verbs": [
+      "Pensando",
+      "Fuçando o código",
+      "Lendo com calma",
+      "Juntando as peças",
+      "Conferindo",
+      "Testando",
+      "Caçando o bug",
+      "Organizando as ideias",
+      "Quase lá",
+      "Montando a resposta",
+      "Fazendo a mágica",
+      "Afinando os detalhes"
+    ]
+  },
+  "spinnerTipsOverride": {
+    "excludeDefault": true,
+    "tips": [
+      "Beba um copo de água 💧",
+      "Ctrl+O mostra tudo o que eu fiz em detalhe",
+      "Esc interrompe se eu estiver indo pro caminho errado",
+      "Shift+Tab troca o modo de permissão",
+      "/handoff resume a conversa pra continuar em outra",
+      "/rename dá um nome pra esta conversa",
+      "Uma conversa por assunto deixa tudo mais leve",
+      "Levanta e alonga um pouco 🙆",
+      "/usage mostra seus limites em detalhe",
+      "Ctrl+J pula linha sem enviar a mensagem"
+    ]
+  },
+  "maxProseWidth": 80,
+  "effortLevel": "medium",
+  "awaySummaryEnabled": false,
+  "tui": "fullscreen",
+  "skipWorkflowUsageWarning": true,
+  "theme": "dark-ansi",
+  "switchModelsOnFlag": false,
+  "showMessageTimestamps": true
+}
